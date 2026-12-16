@@ -28,10 +28,10 @@ const CONFIG = {
      2. SEO Y REDES (metadatos de la pestaña y al compartir el enlace)
      --------------------------------------------------------------------- */
   seo: {
-    titulo: "Todo sobre tricología aplicada a los centros de imagen personal · Jaldún",
+    titulo: "Formación integral sobre tricología aplicada a los centros de imagen personal · Jaldún",
     // Título que se muestra al compartir el enlace (WhatsApp, redes...). Si se deja vacío, usa "titulo".
-    tituloCompartir: "Todo sobre tricología aplicada a los centros de imagen personal · 18 y 19 de abril de 2027",
-    descripcion: "Conoce el lenguaje del cuero cabelludo y cómo manifiesta las anomalías. Dos días de formación para centros de imagen personal: 18 y 19 de abril de 2027.",
+    tituloCompartir: "Formación integral sobre tricología aplicada a los centros de imagen personal · 18 y 19 de abril de 2027",
+    descripcion: "Conoce en profundidad el lenguaje del cuero cabelludo y cómo se manifiestan las anomalías que preocupan a tus cliente/as. 18 y 19 de abril de 2027.",
     // URL pública donde estará la web (para compartir en redes)
     url: "https://eventos.jaldun.com",
     // Imagen que se ve al compartir el enlace en WhatsApp, Instagram, etc.
@@ -43,19 +43,21 @@ const CONFIG = {
      3. HERO (primera pantalla)
      --------------------------------------------------------------------- */
   hero: {
-    etiqueta: "Formación de 2 días",
-    titulo: "Todo sobre tricología aplicada a los centros de imagen personal",
+    etiqueta: "",
+    titulo: "Conoce en profundidad el lenguaje del cuero cabelludo y cómo se manifiestan las anomalías que preocupan a tus cliente/as",
     // Parte del título que se resalta con el subrayado lavanda (déjalo "" si no quieres)
-    resalte: "tricología",
+    resalte: "lenguaje del cuero cabelludo",
     // Parte final del título que se muestra con una tipografía más fina
-    ligero: "aplicada a los centros de imagen personal",
-    subtitulo: "Conoce el lenguaje del cuero cabelludo y cómo manifiesta las anomalías.",
+    ligero: "y cómo se manifiestan las anomalías que preocupan a tus cliente/as",
+    subtitulo: "Formación integral sobre tricología aplicada a los centros de imagen personal.",
     // Fecha y hora de inicio para la cuenta atrás (formato AÑO-MES-DÍAThora:min:seg)
     cuentaAtras: "2027-04-18T10:00:00",
     // Datos clave que se muestran como “píldoras” bajo el subtítulo
+    // Frase que aparece encima de los días y horarios ("" para ocultarla)
+    fraseModalidad: "Elige tu modalidad formativa: 1 o 2 días",
     fecha: "18 y 19 de abril, 2027",
     hora: "Dom 10–18h · Lun 9–17h",
-    modalidad: "Presencial",
+    modalidad: "",
     ciudad: "",   // lugar por confirmar
     textoBoton: "Reserva tu plaza",
     textoBotonSecundario: "Ver programa",   // botón secundario. Déjalo "" para ocultarlo.

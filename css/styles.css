@@ -800,3 +800,11 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   #patologias .patho-card .patho-card__title,
   #patologias .patho-card:first-child .patho-card__title { font-size: 1.15rem; padding: 1rem 1.1rem; }
 }
+
+/* 26. Portada: título largo y frase sobre los días */
+.hero__title { font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.14; text-wrap: balance; }
+.hero__meta-frase { flex-basis: 100%; margin: 0 0 .15rem; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+@media (max-width: 600px) {
+  .hero__title { font-size: 1.75rem; }
+  .hero__meta-frase { font-size: .98rem; }
+}

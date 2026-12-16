@@ -83,6 +83,7 @@
   function renderHero(c) {
     const h = c.hero;
     setText("hero-badge", h.etiqueta);
+    if (!h.etiqueta) { const b = $("#hero-badge"); if (b) b.style.display = "none"; }
     // Título con resalte lavanda en la parte indicada (h.resalte)
     const titleEl = document.getElementById("hero-title");
     if (titleEl) {
@@ -118,6 +119,7 @@
       { icono: "pin",      v: h.ciudad },
     ].filter(p => p.v);
     meta.innerHTML = "";
+    if (h.fraseModalidad) meta.appendChild(el("p", "hero__meta-frase", h.fraseModalidad));
     metaItems.forEach(p => meta.appendChild(el("div", "hero__meta-item",
       `<span class="hero__meta-icon">${iconHTML(p.icono)}</span><span class="hero__meta-value">${p.v}</span>`)));
   }
