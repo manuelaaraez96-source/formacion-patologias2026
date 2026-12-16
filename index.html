@@ -6,20 +6,20 @@
 
   <!-- Metadatos SEO (también se refrescan desde config.js, pero estos valores
        estáticos son los que leen WhatsApp/Facebook/Instagram al compartir). -->
-  <title>Formación Superior en Tricología | Principales Patologías Capilares · Jaldún</title>
-  <meta name="description" content="Formación presencial para profesionales de peluquería y estética: aprende a detectar las principales patologías capilares y a colaborar en su tratamiento. 28 de septiembre, Elche. Incluye comida y certificado." />
+  <title>Todo sobre tricología aplicada a los centros de imagen personal · Jaldún</title>
+  <meta name="description" content="Conoce el lenguaje del cuero cabelludo y cómo manifiesta las anomalías. 18 y 19 de abril de 2027." />
 
   <!-- Open Graph (al compartir en WhatsApp, Facebook, Instagram...) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Formación superior · Principales patologías capilares que se encuentran en los centros de imagen personal." />
-  <meta property="og:description" content="Tricología aplicada a centros de imagen personal. 28 de septiembre de 2026, Elche. Incluye comida y certificado." />
+  <meta property="og:title" content="Todo sobre tricología aplicada a los centros de imagen personal · 18 y 19 de abril de 2027" />
+  <meta property="og:description" content="Conoce el lenguaje del cuero cabelludo y cómo manifiesta las anomalías. 18 y 19 de abril de 2027." />
   <meta property="og:image" content="assets/og-image.jpg" />
-  <meta property="og:url" content="https://www.jaldun.com/formacion" />
+  <meta property="og:url" content="https://eventos.jaldun.com" />
 
   <!-- Twitter Cards -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Formación superior · Principales patologías capilares que se encuentran en los centros de imagen personal." />
-  <meta name="twitter:description" content="Tricología aplicada a centros de imagen personal. 28 de septiembre de 2026, Elche." />
+  <meta name="twitter:title" content="Todo sobre tricología aplicada a los centros de imagen personal · 18 y 19 de abril de 2027" />
+  <meta name="twitter:description" content="Conoce el lenguaje del cuero cabelludo y cómo manifiesta las anomalías. 18 y 19 de abril de 2027." />
   <meta name="twitter:image" content="assets/og-image.jpg" />
 
   <!-- Favicon -->
@@ -35,6 +35,8 @@
 
   <!-- Meta Pixel Code -->
   <script>
+  // Solo en el dominio real: las versiones de prueba no cuentan en las estadísticas
+  if (location.hostname === 'eventos.jaldun.com') {
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
   n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -45,10 +47,8 @@
   'https://connect.facebook.net/en_US/fbevents.js');
   fbq('init', '324836267935139');
   fbq('track', 'PageView');
+  }
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=324836267935139&ev=PageView&noscript=1"
-  /></noscript>
   <!-- End Meta Pixel Code -->
 </head>
 <body>
@@ -59,7 +59,8 @@
       <a href="#hero" class="navbar__logo" id="nav-logo">Jaldún</a>
       <nav class="navbar__links" id="nav-links">
         <a href="#sobre">El curso</a>
-        <a href="#ponentes">Ponentes</a>
+        <a href="#programa">Programa</a>
+        <a href="#ponentes">Dirección</a>
       </nav>
       <a href="#formulario" class="btn btn--primary btn--sm">Reserva tu plaza</a>
     </div>
@@ -68,8 +69,8 @@
   <main>
     <!-- ===================== 1. HERO ===================== -->
     <section class="hero" id="hero">
-      <video class="hero__bg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-        <source src="assets/hero-bg.mp4" type="video/mp4" />
+      <video class="hero__bg" autoplay muted loop playsinline preload="auto" poster="assets/hero-bg-foliculo.jpg" aria-hidden="true">
+        <source src="assets/hero-bg-foliculo.mp4" type="video/mp4" />
       </video>
       <div class="hero__bg-overlay" aria-hidden="true"></div>
       <div class="container hero__inner">
@@ -80,14 +81,15 @@
           <div class="hero__meta" id="hero-meta"></div>
           <div class="hero__actions">
             <a href="#formulario" class="btn btn--primary btn--lg" id="hero-cta"></a>
-            <a href="#temario" class="btn btn--ghost btn--lg" id="hero-cta2"></a>
+            <a href="#programa" class="btn btn--ghost btn--lg" id="hero-cta2"></a>
           </div>
           <div class="countdown" id="countdown" aria-label="Cuenta atrás para el evento"></div>
         </div>
         <div class="hero__media reveal">
           <div class="hero__image-wrap">
-            <img id="hero-image" src="" alt="" loading="eager" />
+            <img id="hero-image" src="" alt="" width="1536" height="1024" loading="eager" fetchpriority="high" />
           </div>
+          <span class="hero__chip" id="hero-chip" hidden></span>
         </div>
       </div>
       <div class="hero__glow" aria-hidden="true"></div>
@@ -117,8 +119,21 @@
       </div>
     </section>
 
+    <!-- ===================== 1c. DIAGNÓSTICO CAPILAR ===================== -->
+    <section class="section section--alt" id="diagnostico">
+      <div class="deco deco--velo deco--arriba" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" id="diagnostico-eyebrow"></span>
+          <h2 class="section__title" id="diagnostico-title"></h2>
+        </div>
+        <div class="diag-grid" id="diagnostico-grid"></div>
+      </div>
+    </section>
+
     <!-- ===================== 2. SOBRE EL CURSO ===================== -->
     <section class="section" id="sobre">
+      <div class="deco deco--velo-alto" aria-hidden="true"></div>
       <div class="container">
         <div class="section__head reveal">
           <h2 class="section__title" id="sobre-title"></h2>
@@ -138,8 +153,34 @@
     </section>
 
 
+    <!-- ===================== 3. PROGRAMA ===================== -->
+    <section class="section section--alt" id="programa">
+      <div class="container">
+        <div class="section__head reveal">
+          <h2 class="section__title" id="programa-title"></h2>
+          <p class="section__subtitle" id="programa-subtitle"></p>
+        </div>
+        <div class="grid grid--2" id="programa-grid"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 3b. PACK 2 DÍAS ===================== -->
+    <section class="section" id="pack">
+      <div class="deco deco--velo deco--abajo" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" id="pack-eyebrow"></span>
+          <h2 class="section__title" id="pack-title"></h2>
+          <p class="section__subtitle" id="pack-subtitle"></p>
+        </div>
+        <div class="grid grid--3" id="pack-grid"></div>
+        <div class="pack-cta"><a href="#formulario" class="btn btn--primary btn--lg" id="pack-cta"></a></div>
+      </div>
+    </section>
+
     <!-- ===================== 4. PONENTES ===================== -->
     <section class="section section--hairs" id="ponentes">
+      <div class="deco deco--onda" aria-hidden="true"></div>
       <div class="container">
         <div class="section__head reveal">
           <h2 class="section__title" id="ponentes-title"></h2>
@@ -175,6 +216,7 @@
 
     <!-- ===================== 8. FORMULARIO ===================== -->
     <section class="section form-section" id="formulario">
+      <div class="deco deco--onda" aria-hidden="true"></div>
       <div class="container container--narrow">
         <div class="section__head reveal">
           <span class="eyebrow" id="form-eyebrow"></span>

@@ -8,19 +8,19 @@
 
 /* ---------------------- 1. VARIABLES (tema) ---------------------- */
 :root {
-  /* Paleta extraída de eventos.jaldun.com */
-  --paper:       hsl(40 20% 98%);   /* fondo cálido */
-  --paper-2:     hsl(40 15% 94%);   /* gris cálido (secciones alternas) */
+  /* Paleta azul (edición 2027). Los nombres --lavender se mantienen. */
+  --paper:       #fbfcfe;   /* fondo cálido */
+  --paper-2:     #f0f4f9;   /* gris cálido (secciones alternas) */
   --ink:         hsl(0 0% 8%);      /* texto casi negro */
   --muted:       hsl(0 0% 40%);     /* texto secundario */
   --card:        #ffffff;
   --hairline:    hsl(0 0% 88%);     /* líneas finas */
   --border:      hsl(0 0% 90%);
 
-  --lavender:        hsl(246 70% 86%);
-  --lavender-deep:   hsl(246 55% 70%);
-  --lavender-deeper: hsl(246 48% 60%);
-  --lavender-soft:   hsl(246 70% 95%);
+  --lavender:        #cddff0;
+  --lavender-deep:   #5b84ad;
+  --lavender-deeper: #2c5a88;
+  --lavender-soft:   #eaf2fa;
 
   /* Tipografía del programa: Montserrat (titulares y texto) */
   --font-serif: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -96,8 +96,8 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   transition: transform .18s ease, background .2s ease, box-shadow .2s ease, color .2s ease;
   white-space: nowrap;
 }
-.btn--primary { background: hsl(249 62% 67%); color: #fff; }
-.btn--primary:hover { background: hsl(249 55% 59%); color: #fff; transform: translateY(-1px); }
+.btn--primary { background: #1b3e62; color: #fff; }
+.btn--primary:hover { background: #031c38; color: #fff; transform: translateY(-1px); }
 .btn--primary:active { transform: translateY(0); }
 .btn--ghost { background: transparent; border-color: var(--ink); color: var(--ink); }
 .btn--ghost:hover { background: var(--ink); color: var(--paper); }
@@ -108,7 +108,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 /* ---------------------- 5. NAVBAR ---------------------- */
 .navbar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  background: hsl(40 20% 98% / .82); backdrop-filter: saturate(180%) blur(14px);
+  background: rgb(251 252 254 / .82); backdrop-filter: saturate(180%) blur(14px);
   border-bottom: 1px solid transparent; transition: border-color .3s ease;
 }
 .navbar.scrolled { border-bottom-color: var(--hairline); }
@@ -124,7 +124,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
 .hero__bg-overlay {
   position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(95deg, rgba(251,250,247,.82) 0%, rgba(251,250,247,.60) 50%, rgba(251,250,247,.38) 100%);
+  background: linear-gradient(95deg, rgba(251,252,254,.82) 0%, rgba(251,252,254,.60) 50%, rgba(251,252,254,.38) 100%);
 }
 .hero__inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(2rem, 5vw, 4.5rem); }
 .hero__badge {
@@ -169,7 +169,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 }
 .hero__glow {
   position: absolute; top: -15%; right: -8%; width: 50vw; height: 50vw; max-width: 620px; max-height: 620px;
-  background: radial-gradient(circle, hsl(246 70% 86% / .35), transparent 62%);
+  background: radial-gradient(circle, hsl(210 60% 86% / .45), transparent 62%);
   z-index: -1; filter: blur(10px);
 }
 
@@ -209,7 +209,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   padding: clamp(1.4rem, 3vw, 2rem);
   transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
-.grid .card:hover, .sobre-grid .card:hover { transform: translateY(-6px); border-color: var(--lavender-deep); background: var(--lavender-soft); box-shadow: 0 18px 38px hsl(246 42% 45% / .16); }
+.grid .card:hover, .sobre-grid .card:hover { transform: translateY(-6px); border-color: var(--lavender-deep); background: var(--lavender-soft); box-shadow: 0 18px 38px hsl(211 65% 22% / .16); }
 
 /* "Convierte la salud capilar..." como carrusel de 1 tarjeta, con flechas a los lados (escritorio y móvil) */
 .sobre-carousel { position: relative; padding: 0 3.4rem; }
@@ -258,7 +258,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   background: var(--card); border: 1px solid var(--hairline); border-radius: var(--r);
   overflow: hidden; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
-.patho-card:hover { transform: translateY(-6px); border-color: var(--lavender-deep); box-shadow: 0 18px 38px hsl(246 42% 45% / .16); }
+.patho-card:hover { transform: translateY(-6px); border-color: var(--lavender-deep); box-shadow: 0 18px 38px hsl(211 65% 22% / .16); }
 .patho-card__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--paper-2); }
 .patho-card__title {
   padding: 1rem 1.2rem 1.3rem; text-align: center;
@@ -319,7 +319,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 .fact__value { font-size: 1.05rem; font-weight: 600; margin-top: .2rem; font-family: var(--font-serif); }
 
 /* --- Sección oscura integrada (estilo eventos.jaldun.com · detalles del evento) --- */
-.section--dark { background: #0e0e13; color: #fff; }
+.section--dark { background: #031c38; color: #fff; }
 .section--dark .section__title { color: #fff; }
 .section--dark .section__subtitle { color: rgba(255,255,255,.55); }
 
@@ -328,7 +328,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   gap: 1px; background: rgba(255,255,255,.13);
   border: 1px solid rgba(255,255,255,.13); border-radius: var(--r); overflow: hidden;
 }
-.facts .fact { background: #0e0e13; padding: 1.9rem 1.6rem 2.1rem; text-align: left; }
+.facts .fact { background: #031c38; padding: 1.9rem 1.6rem 2.1rem; text-align: left; }
 .facts .fact__icon {
   width: auto; height: auto; background: none; border-radius: 0;
   color: #fff; margin-bottom: 1.5rem; font-size: 1.3rem;
@@ -337,7 +337,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 .facts .fact__label { color: rgba(255,255,255,.5); letter-spacing: .12em; }
 .facts .fact__value { color: #fff; font-weight: 500; margin-top: .35rem; }
 .btn--ghost-light { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; margin-top: .4rem; }
-.btn--ghost-light:hover { background: #fff; color: #0e0e13; border-color: #fff; }
+.btn--ghost-light:hover { background: #fff; color: #031c38; border-color: #fff; }
 .fact__cta { display: flex; width: calc(100% + 1.1rem); white-space: normal; text-align: left; justify-content: flex-start; border-radius: 10px; padding: .9rem 1.1rem; margin-left: -1.1rem; }
 
 @media (max-width: 860px) { .facts { grid-template-columns: repeat(2, 1fr); } }
@@ -347,8 +347,8 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 /* Fondo con hebras de cabello + degradado y luces suaves, para contrastar con las tarjetas */
 .section--hairs {
   position: relative; overflow: hidden;
-  background-color: #eef0f7;
-  background-image: url(../assets/hairs.svg), linear-gradient(160deg, var(--lavender-soft) 0%, #eef0f7 45%, var(--paper-2) 100%);
+  background-color: #eef4fa;
+  background-image: url(../assets/hairs.svg), linear-gradient(160deg, var(--lavender-soft) 0%, #eef4fa 45%, var(--paper-2) 100%);
   background-repeat: repeat, no-repeat;
   background-size: 360px 720px, 100% 100%;
 }
@@ -357,11 +357,11 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 }
 .section--hairs::before {
   top: -12%; right: -8%; width: 42vw; height: 42vw; max-width: 480px; max-height: 480px;
-  background: radial-gradient(circle, hsl(246 70% 84% / .5), transparent 70%);
+  background: radial-gradient(circle, hsl(210 65% 82% / .5), transparent 70%);
 }
 .section--hairs::after {
   bottom: -16%; left: -10%; width: 38vw; height: 38vw; max-width: 420px; max-height: 420px;
-  background: radial-gradient(circle, hsl(328 55% 85% / .35), transparent 70%);
+  background: radial-gradient(circle, hsl(212 40% 80% / .35), transparent 70%);
 }
 .section--hairs > .container { position: relative; z-index: 1; }
 
@@ -374,7 +374,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 }
 .grid--speakers .speaker:hover {
   background: var(--lavender-soft); border-color: var(--lavender-deep);
-  box-shadow: 0 18px 38px hsl(246 45% 45% / .16); transform: translateY(-6px);
+  box-shadow: 0 18px 38px hsl(211 65% 22% / .16); transform: translateY(-6px);
 }
 .speaker__content { position: relative; z-index: 3; padding-top: calc(116px + 1.4rem); }
 .speaker__media {
@@ -393,7 +393,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   width: 30px; height: 30px; border-radius: 50%;
   background: var(--lavender-deep); color: #fff;
   display: flex; align-items: center; justify-content: center;
-  border: 2px solid #fff; box-shadow: 0 3px 10px hsl(246 45% 40% / .35);
+  border: 2px solid #fff; box-shadow: 0 3px 10px hsl(211 65% 22% / .35);
   animation: tapHintPulse 2.2s ease-in-out infinite;
 }
 .speaker__tap-hint svg { width: 13px; height: 13px; margin-left: 1px; }
@@ -414,7 +414,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 }
 .speaker__scrim {
   position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, transparent 55%, hsl(246 45% 8% / .55) 100%);
+  background: linear-gradient(180deg, transparent 55%, hsl(211 65% 22% / .55) 100%);
   opacity: 0; transition: opacity .4s ease;
 }
 /* Si el ponente queda solo en su fila del grid (sin vecinos con los que
@@ -481,8 +481,8 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   padding: clamp(1.8rem, 3vw, 2.5rem); display: flex; flex-direction: column;
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-.price-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px hsl(246 42% 45% / .14); }
-.price-card--featured { border-color: var(--lavender-deep); box-shadow: 0 12px 32px hsl(246 45% 45% / .12); }
+.price-card:hover { transform: translateY(-5px); box-shadow: 0 18px 38px hsl(211 65% 22% / .14); }
+.price-card--featured { border-color: var(--lavender-deep); box-shadow: 0 12px 32px hsl(211 65% 22% / .12); }
 .price-card__opt { font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--lavender-deeper); margin-bottom: 1rem; }
 .price-card__title { font-family: var(--font-serif); font-weight: 600; font-size: 1.25rem; color: var(--ink); }
 .price-card__amount { font-family: var(--font-serif); font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.2rem); color: var(--ink); margin: .5rem 0 1.1rem; letter-spacing: -.02em; line-height: 1; }
@@ -515,7 +515,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 .form-card {
   background: var(--card); border: 1px solid var(--hairline); border-radius: var(--r-lg);
   padding: clamp(1.8rem, 4vw, 3rem);
-  box-shadow: 0 30px 70px hsl(246 50% 38% / .18);
+  box-shadow: 0 30px 70px hsl(211 65% 22% / .18);
 }
 .form-badge {
   display: inline-block; background: var(--lavender); color: var(--ink);
@@ -550,7 +550,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 }
 
 /* ---------------------- 12. FOOTER (claro, editorial) ---------------------- */
-.footer { background: #0e0e13; color: rgba(255,255,255,.55); padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; }
+.footer { background: #031c38; color: rgba(255,255,255,.55); padding: clamp(3.5rem, 6vw, 5rem) 0 2rem; }
 .footer__inner { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2.5rem; }
 .footer__logo { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 800; color: #fff; display: block; margin-bottom: 1.1rem; }
 .footer__logo img { height: 42px; width: auto; filter: brightness(0) invert(1); }
@@ -571,8 +571,8 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 .floating-cta {
   position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 90;
   display: none; text-align: center; padding: 1rem; border-radius: 999px;
-  background: hsl(249 62% 67%); color: #fff; font-weight: 700;
-  box-shadow: 0 10px 30px hsl(246 40% 50% / .3);
+  background: #1b3e62; color: #fff; font-weight: 700;
+  box-shadow: 0 10px 30px hsl(211 65% 22% / .3);
 }
 
 /* ---------------------- 14. ANIMACIONES ---------------------- */
@@ -605,4 +605,198 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 
 @media (max-width: 440px) {
   .grid--4 { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------------------- 16. PROGRAMA Y PACK (edición 2027) ---------------------- */
+.day { background: var(--card); border: 1px solid var(--hairline); border-radius: var(--r); padding: clamp(1.6rem, 3vw, 2.4rem); }
+.day__meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-bottom: 1.1rem; }
+.day__date { font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--lavender-deeper); }
+.day__time { font-size: .88rem; font-weight: 600; }
+.day__title { font-size: 1.5rem; line-height: 1.2; }
+.day__text { margin-top: .5rem; color: var(--muted); }
+.pack-cta { text-align: center; margin-top: 2.5rem; }
+.grid--speakers.grid--solo { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.form-pending { padding: 1.4rem; background: var(--lavender-soft); border-radius: var(--r); font-weight: 600; }
+
+/* ---------------------- 17. FOTO DE PORTADA (edición 2027) ---------------------- */
+.hero__inner { grid-template-columns: 1fr 1.05fr; }
+.hero__media { align-self: center; isolation: isolate; }
+/* Bloque lavanda desplazado detrás de la foto */
+.hero__media::before {
+  content: ""; position: absolute; inset: 22px -14px -14px 22px; z-index: -1;
+  background: var(--lavender); border-radius: 18px;
+}
+.hero__image-wrap {
+  max-width: none; aspect-ratio: 4 / 3; border-radius: 18px;
+  box-shadow: 0 30px 60px -22px hsl(211 65% 22% / .42);
+}
+.hero__image-wrap img { object-position: 42% center; }
+.hero__chip {
+  position: absolute; left: -14px; bottom: 22px;
+  display: inline-flex; align-items: center; gap: .6rem;
+  padding: .7rem 1.1rem; border-radius: 999px; background: #fff;
+  font-size: .84rem; font-weight: 600; line-height: 1;
+  box-shadow: 0 10px 28px hsl(211 65% 22% / .2);
+}
+.hero__chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--lavender-deeper); }
+.hero__chip[hidden] { display: none; }
+@media (max-width: 980px) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__media { max-width: 600px; width: 100%; margin: 0 auto 1rem; }
+}
+@media (max-width: 560px) {
+  .hero__media::before { inset: 14px -8px -10px 14px; }
+  .hero__chip { left: 10px; bottom: 10px; padding: .55rem .85rem; font-size: .74rem; }
+}
+
+/* ---------------------- 19. DIAGNÓSTICO CAPILAR ---------------------- */
+.diag-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap); }
+.diag-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden; }
+.diag-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.diag-card--contain img { object-fit: contain; background: #fff; padding: 1rem; }
+.diag-card figcaption { display: flex; align-items: baseline; gap: 1rem; padding: 1.2rem 1.4rem 1.4rem; border-top: 1px solid var(--hairline); flex: 1; }
+.diag-card figcaption span { font-weight: 800; color: var(--lavender-deeper); font-size: .9rem; }
+.diag-card h3 { font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+@media (max-width: 720px) { .diag-grid { grid-template-columns: 1fr; } }
+
+/* ---------------------- 20. PORTADA SOLO CON VÍDEO ---------------------- */
+.hero--video .hero__media { display: none; }
+.hero--video .hero__inner { grid-template-columns: minmax(0, 600px); justify-content: start; }
+.hero--video .hero__bg { object-position: 78% bottom; }
+.hero--video .hero__bg-overlay {
+  background: linear-gradient(90deg, rgba(251,248,247,.8) 0%, rgba(251,248,247,.5) 42%, rgba(251,248,247,0) 62%);
+}
+.hero--video .hero__glow { display: none; }
+@media (max-width: 900px) {
+  /* En pantallas estrechas el vídeo queda debajo del texto, con el folículo a la vista */
+  .hero--video { padding-bottom: 340px; background: #eee4e3; }
+  .hero--video .hero__bg {
+    top: auto; bottom: 0; height: 420px; object-position: 80% bottom;
+    -webkit-mask-image: linear-gradient(transparent, #000 30%);
+    mask-image: linear-gradient(transparent, #000 30%);
+  }
+  .hero--video .hero__bg-overlay { display: none; }
+}
+
+/* ---------------------- 21. VELOS Y ONDAS AZULES ---------------------- */
+#diagnostico, #sobre, #pack, #ponentes, #formulario { position: relative; overflow: hidden; }
+#diagnostico > .container, #sobre > .container, #pack > .container, #formulario > .container { position: relative; z-index: 1; }
+.deco { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.deco--velo { height: clamp(220px, 36vw, 520px); background-image: url(../assets/velo-medio.webp); }
+.deco--arriba { top: 0; }
+.deco--abajo { bottom: 0; transform: scaleX(-1); }
+.deco--velo-alto { top: 0; height: clamp(260px, 45vw, 620px); background-image: url(../assets/velo-alto.webp); }
+.deco--onda { bottom: -3px; z-index: 0; height: clamp(80px, 13vw, 200px); background-image: url(../assets/onda-azul.webp); }
+#ponentes, #formulario { padding-bottom: calc(clamp(4rem, 8vw, 6.5rem) + clamp(50px, 9vw, 140px)); }
+
+/* El botón flotante se distingue también sobre las zonas azul oscuro */
+.floating-cta { border: 2px solid rgba(255,255,255,.65); }
+
+/* ---------------------- 22. FOTO DE FONDO EN DIRECCIÓN ---------------------- */
+#ponentes.has-foto { background: #07111f; isolation: isolate; }
+#ponentes.has-foto::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; max-width: none; max-height: none;
+  border-radius: 0; filter: none;
+  background: linear-gradient(90deg, rgb(3 16 34 / .5) 0%, rgb(3 16 34 / .12) 45%, rgb(3 16 34 / .6) 100%);
+}
+#ponentes.has-foto::after { display: none; }
+.ponentes__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; z-index: -2; }
+#ponentes.has-foto .section__title { color: #fff; text-shadow: 0 2px 18px rgb(0 0 0 / .6); }
+#ponentes.has-foto .grid--solo { grid-template-columns: minmax(0, 390px); justify-content: end; }
+#ponentes.has-foto .speaker { box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6); }
+@media (max-width: 900px) {
+  /* La foto queda arriba, a la vista, y la ficha debajo */
+  .ponentes__bg { bottom: auto; height: 580px; object-position: 40% center;
+    -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  #ponentes.has-foto::before { background: linear-gradient(rgb(3 16 34 / .55), transparent 200px); }
+  #ponentes.has-foto .grid--solo { grid-template-columns: minmax(0, 420px); justify-content: center; margin-top: 230px; }
+}
+
+/* Ficha sin foto redonda */
+.speaker--sin-foto .speaker__content { padding-top: 0; }
+
+/* ---------------------- 23. FICHA TRANSPARENTE CON ANIMACIÓN AL BAJAR ---------------------- */
+#ponentes.has-foto { --p: 1; }
+/* El título y la ficha no usan el efecto "reveal": la ficha sigue al scroll */
+#ponentes.has-foto .speaker.reveal { opacity: 1; transform: none; }
+#ponentes.has-foto #ponentes-grid {
+  opacity: var(--p);
+  transform: translateY(calc((1 - var(--p)) * 110px)) scale(calc(.94 + var(--p) * .06));
+}
+#ponentes.has-foto .speaker,
+#ponentes.has-foto .grid--speakers .speaker:hover {
+  background: rgb(6 18 38 / .42); border-color: rgb(255 255 255 / .26); border-radius: 16px;
+  -webkit-backdrop-filter: blur(7px) saturate(130%); backdrop-filter: blur(7px) saturate(130%);
+  transform: none;
+}
+#ponentes.has-foto .grid--speakers .speaker:hover { background: rgb(6 18 38 / .56); }
+#ponentes.has-foto .speaker__eyebrow { color: rgb(255 255 255 / .75); }
+#ponentes.has-foto .speaker__name { color: #fff; }
+#ponentes.has-foto .speaker__bio { color: #b9d6f2; }
+#ponentes.has-foto .speaker__topics li { color: rgb(255 255 255 / .92); }
+#ponentes.has-foto .speaker__topics li::before { color: #b9d6f2; }
+
+/* Más legibilidad en la ficha transparente */
+#ponentes.has-foto .speaker { background: rgb(4 14 30 / .66); }
+#ponentes.has-foto .grid--speakers .speaker:hover { background: rgb(4 14 30 / .74); }
+#ponentes.has-foto .speaker__content { text-shadow: 0 1px 3px rgb(0 0 0 / .55); }
+#ponentes.has-foto .speaker__eyebrow { color: #fff; font-size: .78rem; }
+#ponentes.has-foto .speaker__name { font-size: 1.7rem; }
+#ponentes.has-foto .speaker__bio { color: #cfe5fa; font-size: .86rem; }
+#ponentes.has-foto .speaker__topics li { color: #fff; font-size: 1.02rem; font-weight: 500; line-height: 1.55; }
+/* Sombra superior para que el título no se mezcle con la pantalla de la foto */
+#ponentes.has-foto::before {
+  background: linear-gradient(rgb(3 16 34 / .88) 0, rgb(3 16 34 / .6) 160px, transparent 300px),
+              linear-gradient(90deg, rgb(3 16 34 / .5) 0%, rgb(3 16 34 / .12) 45%, rgb(3 16 34 / .6) 100%);
+}
+@media (max-width: 900px) {
+  #ponentes.has-foto::before { background: linear-gradient(rgb(3 16 34 / .9) 0, rgb(3 16 34 / .65) 170px, transparent 280px); }
+}
+
+/* ---------------------- 24. ANOMALÍAS EN MOSAICO ---------------------- */
+/* Una foto destacada (2x2) y ocho pequeñas, con el nombre dentro de la foto */
+#patologias .patho-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 19vw, 230px);
+  gap: .7rem; overflow: visible; counter-reset: anomalia;
+}
+#patologias .patho-card {
+  position: relative; max-width: none; border: 0; border-radius: 16px; overflow: hidden; counter-increment: anomalia;
+  background: #031c38;
+}
+#patologias .patho-card:first-child { grid-column: span 2; grid-row: span 2; }
+#patologias .patho-card__img { width: 100%; height: 100%; aspect-ratio: auto; transition: transform .6s ease; }
+#patologias .patho-card:hover .patho-card__img { transform: scale(1.07); }
+#patologias .patho-card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(transparent 38%, rgb(3 28 56 / .9));
+}
+#patologias .patho-card__title {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: .9rem 1rem; text-align: left;
+  color: #fff; font-size: .95rem; line-height: 1.25;
+}
+#patologias .patho-card__title::before {
+  content: "0" counter(anomalia); display: block; margin-bottom: .25rem;
+  font-size: .72rem; font-weight: 700; letter-spacing: .12em; color: #b9d6f2;
+}
+#patologias .patho-card:first-child .patho-card__title { font-size: clamp(1.2rem, 2.4vw, 1.8rem); padding: 1.4rem 1.5rem; }
+#patologias .patho-arrow, #patologias .patho-dots { display: none; }
+@media (max-width: 720px) {
+  #patologias .patho-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 158px; gap: .55rem; }
+  #patologias .patho-card { flex: none; }
+  #patologias .patho-card:first-child { grid-column: span 2; grid-row: span 1; grid-row-end: span 1; height: auto; }
+  #patologias .patho-card__title { font-size: .84rem; padding: .7rem .75rem; }
+}
+
+/* ---------------------- 25. CUATRO ANOMALÍAS EN MOSAICO ALTERNO ---------------------- */
+#patologias .patho-grid { grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(230px, 27vw, 340px); gap: .8rem; }
+#patologias .patho-card:first-child, #patologias .patho-card { grid-column: span 5; grid-row: span 1; }
+#patologias .patho-card:first-child, #patologias .patho-card:nth-child(4) { grid-column: span 7; }
+#patologias .patho-card .patho-card__title,
+#patologias .patho-card:first-child .patho-card__title { font-size: clamp(1.15rem, 2.2vw, 1.6rem); padding: 1.3rem 1.4rem; }
+#patologias .patho-card:nth-child(3) .patho-card__img { object-position: 40% center; }
+@media (max-width: 720px) {
+  #patologias .patho-grid { grid-template-columns: 1fr; grid-auto-rows: 210px; }
+  #patologias .patho-grid .patho-card { grid-column: 1 / -1; }
+  #patologias .patho-card .patho-card__title,
+  #patologias .patho-card:first-child .patho-card__title { font-size: 1.15rem; padding: 1rem 1.1rem; }
 }

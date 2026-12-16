@@ -1,7 +1,7 @@
 /* =========================================================================
    CONFIGURACIÓN DE LA LANDING — EDITA SOLO ESTE ARCHIVO
    =========================================================================
-   Formación Superior en Tricología · Jaldún Salud Capilar
+   Todo sobre tricología · 18 y 19 de abril de 2027 · Jaldún Salud Capilar
    Todo el contenido de la página se controla desde aquí.
    Cambia textos, fechas, ponentes, etc. y la página se actualiza sola.
 
@@ -28,12 +28,12 @@ const CONFIG = {
      2. SEO Y REDES (metadatos de la pestaña y al compartir el enlace)
      --------------------------------------------------------------------- */
   seo: {
-    titulo: "Formación Superior en Tricología | Principales Patologías Capilares · Jaldún",
+    titulo: "Todo sobre tricología aplicada a los centros de imagen personal · Jaldún",
     // Título que se muestra al compartir el enlace (WhatsApp, redes...). Si se deja vacío, usa "titulo".
-    tituloCompartir: "Formación superior · Principales patologías capilares que se encuentran en los centros de imagen personal.",
-    descripcion: "Formación presencial para profesionales de peluquería y estética: aprende a detectar las principales patologías capilares y a colaborar en su tratamiento. 28 de septiembre, Elche. Incluye comida y certificado.",
+    tituloCompartir: "Todo sobre tricología aplicada a los centros de imagen personal · 18 y 19 de abril de 2027",
+    descripcion: "Conoce el lenguaje del cuero cabelludo y cómo manifiesta las anomalías. Dos días de formación para centros de imagen personal: 18 y 19 de abril de 2027.",
     // URL pública donde estará la web (para compartir en redes)
-    url: "https://www.jaldun.com/formacion",
+    url: "https://eventos.jaldun.com",
     // Imagen que se ve al compartir el enlace en WhatsApp, Instagram, etc.
     imagenCompartir: "assets/og-image.jpg",
     autor: "Jaldún Salud Capilar",
@@ -43,25 +43,26 @@ const CONFIG = {
      3. HERO (primera pantalla)
      --------------------------------------------------------------------- */
   hero: {
-    etiqueta: "Formación superior",
-    titulo: "Principales patologías capilares que se encuentran en los centros de imagen personal",
+    etiqueta: "Formación de 2 días",
+    titulo: "Todo sobre tricología aplicada a los centros de imagen personal",
     // Parte del título que se resalta con el subrayado lavanda (déjalo "" si no quieres)
-    resalte: "patologías capilares",
+    resalte: "tricología",
     // Parte final del título que se muestra con una tipografía más fina
-    ligero: "que se encuentran en los centros de imagen personal",
-    subtitulo: "Formación Superior en Tricología aplicada a centros de imagen personal. Aprende a detectar las principales patologías del cuero cabelludo y a colaborar en su tratamiento.",
+    ligero: "aplicada a los centros de imagen personal",
+    subtitulo: "Conoce el lenguaje del cuero cabelludo y cómo manifiesta las anomalías.",
     // Fecha y hora de inicio para la cuenta atrás (formato AÑO-MES-DÍAThora:min:seg)
-    cuentaAtras: "2026-09-28T09:30:00",
+    cuentaAtras: "2027-04-18T10:00:00",
     // Datos clave que se muestran como “píldoras” bajo el subtítulo
-    fecha: "Lunes 28 de Septiembre, 2026",
-    hora: "09:30h – 19:00h",
+    fecha: "18 y 19 de abril, 2027",
+    hora: "Dom 10–18h · Lun 9–17h",
     modalidad: "Presencial",
-    ciudad: "Centro de Congresos de Elche",
+    ciudad: "",   // lugar por confirmar
     textoBoton: "Reserva tu plaza",
-    textoBotonSecundario: "",   // botón secundario. Déjalo "" para ocultarlo.
+    textoBotonSecundario: "Ver programa",   // botón secundario. Déjalo "" para ocultarlo.
     // Imagen del banner (lado derecho). Cambia por la tuya en assets/
-    imagen: "assets/hero.jpg",
-    imagenAlt: "Detalle microscópico del cuero cabelludo y el cabello",
+    imagen: "",   // "" = sin foto, se ve el vídeo de fondo. Antes: "assets/hero-tricoscopia.jpg"
+    imagenAlt: "Especialista examinando el cuero cabelludo de una clienta con un tricoscopio conectado a una pantalla",
+    imagenPie: "Tricoscopia y tricograma",   // etiqueta sobre la foto ("" para ocultarla)
   },
 
   /* ---------------------------------------------------------------------
@@ -69,18 +70,28 @@ const CONFIG = {
      --------------------------------------------------------------------- */
   patologiasGaleria: {
     etiqueta: "",
-    titulo: "Principales patologías capilares",
-    subtitulo: "Estas son algunas de las patologías que aprenderás a reconocer en la formación.",
+    titulo: "Principales anomalías capilares",
+    subtitulo: "Estas son algunas de las anomalías que aprenderás a reconocer en la formación.",
     lista: [
-      { imagen: "assets/patologia-pitiriasis.jpg",              titulo: "Pitiriasis amiantácea" },
-      { imagen: "assets/patologia-psoriasis.jpg",                titulo: "Psoriasis" },
-      { imagen: "assets/patologia-foliculitis.jpg",              titulo: "Foliculitis" },
-      { imagen: "assets/patologia-areata.jpg",                   titulo: "Alopecia areata" },
-      { imagen: "assets/patologia-frontal-fibrosante.jpg",       titulo: "Alopecia frontal fibrosante" },
-      { imagen: "assets/patologia-cicatricial.jpg",              titulo: "Alopecia cicatricial" },
-      { imagen: "assets/patologia-androgenetica-femenina.jpg",   titulo: "Alopecia androgenética femenina" },
-      { imagen: "assets/patologia-androgenetica-masculina.jpg",  titulo: "Alopecia androgenética masculina" },
-      { imagen: "assets/patologia-tricotilomania.jpg",           titulo: "Tricotilomanía" },
+      { imagen: "assets/anomalia-descamativos.jpg", titulo: "Procesos descamativos." },
+      { imagen: "assets/anomalia-seborreicos.jpg",  titulo: "Procesos seborreicos." },
+      { imagen: "assets/anomalia-tallo.jpg",        titulo: "Anomalías del tallo." },
+      { imagen: "assets/anomalia-alopecias.jpg",    titulo: "Alopecias." },
+    ],
+  },
+
+  /* ---------------------------------------------------------------------
+     3c. DIAGNÓSTICO CAPILAR (justo después de la galería)
+     "ajuste": "contain" muestra la imagen entera; "posicion" elige qué parte se ve
+     --------------------------------------------------------------------- */
+  diagnostico: {
+    etiqueta: "Especialización en exploración capilar",
+    titulo: "Diagnóstico Capilar",
+    lista: [
+      { imagen: "assets/diag-protocolo.jpg",   titulo: "Protocolo de actuación en el examen capilar.", alt: "Puntos de muestreo del cabello y detalle de las raíces", ajuste: "contain" },
+      { imagen: "assets/hero-tricoscopia.jpg", titulo: "Consulta tricológica.", alt: "Especialista explorando el cuero cabelludo de una clienta" },
+      { imagen: "assets/diag-tricograma.jpg",  titulo: "Tricoscopia y tricograma.", alt: "Extracción de cabellos con pinzas para un tricograma" },
+      { imagen: "assets/diag-foliculo.jpg",    titulo: "Planificación de la fitoterapia capilar.", alt: "Ilustración de un folículo piloso", posicion: "80% center" },
     ],
   },
 
@@ -88,13 +99,13 @@ const CONFIG = {
      4. SOBRE EL CURSO
      --------------------------------------------------------------------- */
   sobreCurso: {
-    titulo: "Convierte la salud capilar en el motor de tu centro",
-    descripcion: "Una formación pensada para profesionales de peluquería y estética que quieren reconocer las patologías capilares que preocupan a sus clientes, saber derivar al médico y cómo colaborar en su tratamiento.",
+    titulo: "Aprende a leer el cuero cabelludo",
+    descripcion: "Una formación para profesionales de centros de imagen personal que quieren reconocer las anomalías del cuero cabelludo y explorarlo con método.",
     bloques: [
       {
         icono: "graduation",
         titulo: "Qué aprenderás",
-        texto: "A reconocer las principales patologías del cuero cabelludo y el cabello, entender sus causas y saber cómo actuar desde tu centro de imagen personal.",
+        texto: "A reconocer las principales anomalías del cuero cabelludo y a realizar un examen capilar con protocolo, tricoscopia y tricograma.",
       },
       {
         icono: "users",
@@ -110,139 +121,74 @@ const CONFIG = {
   },
 
   /* ---------------------------------------------------------------------
+     5. PROGRAMA (un bloque por día)
+     --------------------------------------------------------------------- */
+  programa: {
+    titulo: "Programa",
+    subtitulo: "Dos días que van de reconocer las anomalías a explorarlas y actuar.",
+    dias: [
+      {
+        dia: "Día 1 · Domingo 18 de abril",
+        horario: "10:00h – 18:00h",
+        titulo: "Principales anomalías",
+        texto: "",
+        temas: [
+          "Procesos descamativos.",
+          "Procesos seborreicos.",
+          "Anomalías del tallo.",
+          "Alopecias.",
+        ],
+      },
+      {
+        dia: "Día 2 · Lunes 19 de abril",
+        horario: "9:00h – 17:00h",
+        titulo: "Diagnóstico capilar",
+        texto: "Especialización en exploración capilar.",
+        temas: [
+          "Protocolo de actuación en el examen capilar.",
+          "Consulta tricológica.",
+          "Tricoscopia y tricograma.",
+          "Planificación de la fitoterapia capilar.",
+        ],
+      },
+    ],
+  },
+
+  /* ---------------------------------------------------------------------
+     5b. PACK DE LOS 2 DÍAS
+     --------------------------------------------------------------------- */
+  pack: {
+    etiqueta: "Pack 2 días",
+    titulo: "Los dos días se completan entre sí",
+    subtitulo: "El primero te enseña qué estás viendo. El segundo, cómo comprobarlo y qué hacer.",
+    motivos: [
+      { icono: "search",      titulo: "Reconoces",  texto: "El domingo identificas las principales anomalías del cuero cabelludo y cómo se manifiestan." },
+      { icono: "stethoscope", titulo: "Exploras",   texto: "El lunes practicas el método: consulta tricológica, protocolo de examen, tricoscopia y tricograma." },
+      { icono: "growth",      titulo: "Actúas",     texto: "Terminas sabiendo planificar la fitoterapia capilar para lo que has detectado en tu centro." },
+    ],
+    boton: "Quiero los 2 días",
+  },
+
+  /* ---------------------------------------------------------------------
      6. PONENTES
      --------------------------------------------------------------------- */
   ponentes: {
-    titulo: "Ponentes",
-    subtitulo: "Un equipo multidisciplinar de médicos, especialistas y técnicos capilares.",
+    titulo: "Un referente en salud capilar",
+    subtitulo: "",
+    // Foto de fondo de la sección ("" para quitarla)
+    fondo: "assets/trino-formacion.jpg",
+    fondoAlt: "Trino Miravete impartiendo una formación de Jaldún ante un auditorio lleno",
     lista: [
       {
-        foto: "assets/ponente-trino.jpg",
+        foto: "",   // "" = ficha sin foto redonda. Antes: "assets/ponente-trino.jpg"
         etiqueta: "Director de la formación",
         nombre: "Trino Miravete",
-        cargo: "Director Técnico de Jaldún Salud Capilar",
+        cargo: "Director Técnico de Jaldún",
         empresa: "",
-        bio: "Autor de los libros: «El cuero cabelludo. Preguntas y respuestas» y «Tricología en la peluquería».",
+        bio: "Director Técnico de Jaldún.",
         temas: [
-          "Actualidad de la salud capilar en los centros de imagen personal.",
-          "Principales anomalías y patologías capilares, que encontramos en los centros de imagen personal.",
-          "Influencia del estrés postraumático en las alopecias y en las anomalías del cuero cabelludo y el cabello.",
-          "Alopecia androgenética. Enfoque del tratamiento.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-raquel.jpg",
-        video: "assets/ponente-raquel-hover.mp4",
-        nombre: "Dra. Raquel Navarro",
-        cargo: "Medicina estética y capilar",
-        empresa: "",
-        bio: "Medicina estética y capilar.",
-        temas: [
-          "Principales patologías del cuero cabelludo que se detectan en la peluquería y cómo actuar.",
-          "Alopecia areata, alopecia frontal fibrosante.",
-          "Dermatitis seborreica aguda, psoriasis y foliculitis.",
-          "Menopausia, piel y cabello.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-francisco.jpg",
-        video: "assets/ponente-francisco-hover.mp4",
-        nombre: "Dr. Francisco Amorós",
-        cargo: "Internista · Medicina capilar regenerativa",
-        empresa: "",
-        bio: "Internista. Medicina capilar regenerativa.",
-        temas: [
-          "Influencia de la inflamación y del sistema inmunológico en la caída del cabello. Tratamientos médicos.",
-          "Cómo afecta el funcionamiento de la glándula tiroides a la piel y el cabello.",
-          "Enfermedades oncológicas. Cómo afecta al cabello y cómo actuar desde los centros de imagen personal.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-david.jpg",
-        video: "assets/ponente-david-hover.mp4",
-        nombre: "David Martínez",
-        cargo: "Director Técnico de Centros Capilares",
-        empresa: "Jaldún",
-        bio: "Director Técnico Centros Capilares Jaldún.",
-        temas: [
-          "¿Cuánto crece el cabello y por qué a algunas personas les crece muy poco?",
-          "¿Qué puedo hacer para tener más saludable el cabello?",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-rosa.jpg",
-        video: "assets/ponente-rosa-hover.mp4",
-        nombre: "Dra. Rosa Miralles Gil",
-        cargo: "Especialista en salud mental",
-        empresa: "",
-        bio: "Médica especialista en salud mental.",
-        temas: [
-          "Salud mental, salud general, piel y cabello.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-jesus.jpg",
-        video: "assets/ponente-jesus-hover.mp4",
-        nombre: "Jesús Huertas Duque",
-        cargo: "Consultor de empresas",
-        empresa: "",
-        bio: "Consultor de empresas especializado en estrategia, finanzas, ventas y recursos humanos.",
-        temas: [
-          "Especializarte te sale rentable.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-jose.jpg",
-        video: "assets/ponente-jose-hover.mp4", // PRUEBA: vídeo que se reproduce al pasar el ratón. Quita esta línea para volver solo a la foto.
-        nombre: "José Espinosa",
-        cargo: "Nutricionista dietista",
-        empresa: "Instituto de Naturopatía",
-        bio: "Nutricionista dietista. Instituto de Naturopatía.",
-        temas: [
-          "Nutrición, la clave de la salud de la piel y el cabello.",
-          "Nutrientes esenciales para el correcto funcionamiento de la piel y el cabello.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-maria.jpg",
-        video: "assets/ponente-maria-hover.mp4",
-        nombre: "María García González",
-        cargo: "Bioquímica · Profesora de Imagen Personal",
-        empresa: "",
-        bio: "Graduada en Bioquímica y Ciencias Biomédicas. Profesora en asesoría de imagen personal.",
-        temas: [
-          "De la proteína al cabello.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-miguel.jpg",
-        video: "assets/ponente-miguel-hover.mp4",
-        nombre: "Miguel Ángel de Isidro",
-        cargo: "Medicina ortomolecular y MTC",
-        empresa: "",
-        bio: "Especialista en medicina ortomolecular y medicina tradicional china.",
-        temas: [
-          "Depura tu organismo y tendrás un cuerpo y piel saludable.",
-        ],
-        redes: { linkedin: "", twitter: "", web: "" },
-      },
-      {
-        foto: "assets/ponente-belen.jpg",
-        video: "assets/ponente-belen-hover.mp4",
-        nombre: "María Belén Rozas",
-        cargo: "Técnica Capilar",
-        empresa: "Jaldún · Málaga",
-        bio: "Técnica capilar Jaldún. Especialista en pediculosis.",
-        temas: [
-          "Pediculosis y salud capilar.",
+          "Autor de «El cuero cabelludo. Preguntas y respuestas».",
+          "Autor de «Tricología en la peluquería».",
         ],
         redes: { linkedin: "", twitter: "", web: "" },
       },
@@ -256,43 +202,17 @@ const CONFIG = {
     titulo: "Información del evento",
     subtitulo: "Todo lo que necesitas saber.",
     datos: [
-      { icono: "calendar", etiqueta: "Fecha",       valor: "Lunes 28 de Septiembre, 2026" },
-      { icono: "clock",    etiqueta: "Horario",     valor: "09:30h a 19:00h" },
-      { icono: "pin",      etiqueta: "Lugar",       valor: "Centro de Congresos de Elche" },
-      { icono: "scissors", etiqueta: "Dirigido a",  valor: "Peluquería y estética" },
-      { icono: "food",     etiqueta: "Incluye",     valor: "Comida" },
-      { icono: "award",    etiqueta: "Certificado", valor: "De asistencia" },
-      { icono: "ticket",   etiqueta: "Plazas",      valor: "Completa el formulario y aseguramos tu plaza." },
-      { icono: "euro",     etiqueta: "Precio",      valor: "Consúltalo al reservar tu plaza", enlace: { texto: "Consulta las condiciones de acceso", href: "#condiciones" } },
+      { icono: "calendar", etiqueta: "Fechas",     valor: "18 y 19 de abril, 2027" },
+      { icono: "clock",    etiqueta: "Horario",    valor: "Dom 10–18h · Lun 9–17h" },
+      { icono: "pin",      etiqueta: "Lugar",      valor: "Por confirmar" },
+      { icono: "scissors", etiqueta: "Dirigido a", valor: "Centros de imagen personal" },
     ],
   },
 
   /* ---------------------------------------------------------------------
      8b. CONDICIONES DE ACCESO (precios / matrícula)
      --------------------------------------------------------------------- */
-  condiciones: {
-    etiqueta: "Matrícula",
-    titulo: "Condiciones de acceso al curso",
-    subtitulo: "",
-    opciones: [
-      {
-        etiqueta: "Opción 1 · Clientes Jaldún",
-        titulo: "Inversión en fitoterapia Jaldún",
-        precio: "1.000 €",
-        descripcion: "La inversión realizada en productos de fitoterapia Jaldún se bonifica íntegramente con la formación, permitiendo acceder al curso sin coste adicional de matrícula.",
-        destacado: "Ventaja exclusiva: los Centros Capilares Jaldún disfrutan de condiciones especiales de acceso y colaboración.",
-        featured: true,
-      },
-      {
-        etiqueta: "Opción 2 · No clientes",
-        titulo: "Pago de asistencia",
-        precio: "200 €",
-        descripcion: "Los profesionales que aún no son clientes Jaldún pueden acceder al curso mediante un pago directo de 200 €.",
-        destacado: "Posibilidad de importe bonificable 100%. Te informaremos al registrarte.",
-      },
-    ],
-    nota: "Consultar condiciones específicas con el equipo Jaldún.",
-  },
+  condiciones: null,   // precios por confirmar: la sección queda oculta
 
   /* ---------------------------------------------------------------------
      10. FORMULARIO
@@ -304,21 +224,17 @@ const CONFIG = {
     badge: "",               // pastilla lavanda dentro de la tarjeta
     // Lista de beneficios (con check) — añade o quita los que quieras
     beneficios: [
-      "Formación completa con médicos y especialistas del sector",
-      "Comida incluida durante la jornada",
-      "Certificado de asistencia",
+      "Domingo 18: principales anomalías del cuero cabelludo",
+      "Lunes 19: diagnóstico y exploración capilar",
     ],
     etiquetaForm: "Formulario de inscripción", // etiqueta justo antes del formulario
 
     // --- FORMULARIO EMBEBIDO (iframe) ---
-    // Es el mismo formulario que usa eventos.jaldun.com (sistema GoHighLevel).
-    // Para usar OTRO formulario distinto en el futuro, solo tienes que cambiar
-    // el ID que aparece dos veces aquí abajo (iframeSrc y iframeId) por el de
-    // tu nuevo formulario. No hace falta tocar nada más.
-    iframeSrc:    "https://link.magnetixagency.com/widget/form/TRzZLDfacl4GBH5D5eJw",
-    iframeId:     "TRzZLDfacl4GBH5D5eJw",
-    iframeAltura: 900,   // alto en píxeles (lo ajusta solo, pero conviene aproximar)
-    iframeScript: "https://link.magnetixagency.com/js/form_embed.js",
+    // Pega en iframeSrc la URL del formulario de esta formación e iframeId su ID.
+    // Mientras esté vacío se muestra el texto de "aviso".
+    iframeSrc:    "",
+    iframeId:     "",
+    aviso:        "El formulario de inscripción estará disponible muy pronto.",
   },
 
   /* ---------------------------------------------------------------------

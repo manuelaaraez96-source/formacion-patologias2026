@@ -104,7 +104,10 @@
       else cta2.style.display = "none";
     }
     const img = $("#hero-image");
-    if (img) { img.src = h.imagen; img.alt = h.imagenAlt || h.titulo; }
+    if (img && h.imagen) { img.src = h.imagen; img.alt = h.imagenAlt || h.titulo; }
+    else { $("#hero").classList.add("hero--video"); }
+    const chip = $("#hero-chip");
+    if (chip && h.imagen && h.imagenPie) { chip.textContent = h.imagenPie; chip.hidden = false; }
 
     // Datos clave como píldoras con icono (borde redondeado, sin separadores)
     const meta = $("#hero-meta");
@@ -247,6 +250,50 @@
     initCarousel({ gridId: "sobre-bloques", prevId: "sobre-prev", nextId: "sobre-next", dotsId: "sobre-dots" });
   }
 
+  function renderDiagnostico(c) {
+    const d = c.diagnostico;
+    if (!d) return;
+    setText("diagnostico-eyebrow", d.etiqueta);
+    setText("diagnostico-title", d.titulo);
+    const grid = $("#diagnostico-grid");
+    d.lista.forEach((item, i) => {
+      grid.appendChild(el("figure", "diag-card reveal" + (item.ajuste === "contain" ? " diag-card--contain" : ""),
+        `<img src="${item.imagen}" alt="${item.alt || item.titulo}" loading="lazy"${item.posicion ? ` style="object-position:${item.posicion}"` : ""}>
+         <figcaption><span>0${i + 1}</span><h3>${item.titulo}</h3></figcaption>`));
+    });
+  }
+
+  function renderPrograma(c) {
+    const p = c.programa;
+    if (!p) return;
+    setText("programa-title", p.titulo);
+    setText("programa-subtitle", p.subtitulo);
+    const grid = $("#programa-grid");
+    p.dias.forEach(d => {
+      grid.appendChild(el("article", "day reveal",
+        `<div class="day__meta"><span class="day__date">${d.dia}</span><span class="day__time">${d.horario}</span></div>
+         <h3 class="day__title">${d.titulo}</h3>
+         ${d.texto ? `<p class="day__text">${d.texto}</p>` : ""}
+         ${d.temas.length ? `<ul class="speaker__topics">${d.temas.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}`));
+    });
+  }
+
+  function renderPack(c) {
+    const p = c.pack;
+    if (!p) return;
+    setText("pack-eyebrow", p.etiqueta);
+    setText("pack-title", p.titulo);
+    setText("pack-subtitle", p.subtitulo);
+    setText("pack-cta", p.boton);
+    const grid = $("#pack-grid");
+    p.motivos.forEach(m => {
+      grid.appendChild(el("div", "card reveal",
+        `<div class="card__icon">${iconHTML(m.icono)}</div>
+         <h3 class="card__title">${m.titulo}</h3>
+         <p class="card__text">${m.texto}</p>`));
+    });
+  }
+
   function socialLinks(redes, baseClass) {
     if (!redes) return "";
     return Object.entries(redes)
@@ -258,6 +305,11 @@
   function renderPonentes(c) {
     const p = c.ponentes;
     setText("ponentes-title", p.titulo);
+    if (p.fondo) {
+      const sec = $("#ponentes");
+      sec.classList.add("has-foto");
+      sec.insertAdjacentHTML("afterbegin", `<img class="ponentes__bg" src="${p.fondo}" alt="${p.fondoAlt || ""}" loading="lazy">`);
+    }
     setText("ponentes-subtitle", p.subtitulo);
     const grid = $("#ponentes-grid");
     let activeVideoCard = null;
@@ -268,14 +320,15 @@
       c.style.height = "";
       if (activeVideoCard === c) activeVideoCard = null;
     };
+    grid.classList.toggle("grid--solo", p.lista.length === 1);
     p.lista.forEach(po => {
       const redes = socialLinks(po.redes);
       const card = el("div", "speaker reveal",
-        `<div class="speaker__media">
+        `${po.foto || po.video ? `<div class="speaker__media">
            <img class="speaker__photo" src="${po.foto}" alt="${po.nombre}" loading="lazy"
                 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22116%22 height=%22116%22%3E%3Crect width=%22116%22 height=%22116%22 fill=%22%23eeeefe%22/%3E%3C/svg%3E'">
            ${po.video ? `<video class="speaker__video" src="${po.video}" loop playsinline preload="none"></video><div class="speaker__scrim"></div>` : ""}
-         </div>
+         </div>` : ""}
          ${po.video ? `<div class="speaker__tap-hint" aria-hidden="true">
              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
            </div>` : ""}
@@ -286,6 +339,7 @@
            ${po.temas && po.temas.length ? `<ul class="speaker__topics">${po.temas.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
            ${redes ? `<div class="speaker__social">${redes}</div>` : ""}
          </div>`);
+      if (!po.foto && !po.video) card.classList.add("speaker--sin-foto");
       grid.appendChild(card);
       if (po.video) {
         const video = card.querySelector(".speaker__video");
@@ -328,7 +382,7 @@
 
   function renderCondiciones(c) {
     const cd = c.condiciones;
-    if (!cd) return;
+    if (!cd) { const s = $("#condiciones"); if (s) s.hidden = true; return; }
     setText("condiciones-eyebrow", cd.etiqueta || "");
     setText("condiciones-title", cd.titulo);
     const subtitle = document.getElementById("condiciones-subtitle");
@@ -377,7 +431,8 @@
 
     // Inyecta el formulario embebido (iframe del sistema de Jaldún)
     const mount = $("#form-embed");
-    if (!mount || !f.iframeSrc) return;
+    if (!mount) return;
+    if (!f.iframeSrc) { mount.innerHTML = `<p class="form-pending">${f.aviso || ""}</p>`; return; }
 
     const id = f.iframeId || "jaldun-form";
     // Iframe SIMPLE, SIN el script form_embed.js de GoHighLevel.
@@ -440,6 +495,27 @@
     onScroll();
   }
 
+  // Ficha de Dirección: entra y sale siguiendo el scroll (--p va de 0 a 1)
+  function initScrollFicha() {
+    const sec = $("#ponentes");
+    if (!sec || !sec.classList.contains("has-foto")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const grid = $("#ponentes-grid");
+    let pending = false;
+    const update = () => {
+      pending = false;
+      const vh = window.innerHeight;
+      // La posición se toma de la sección + offsetTop, que no cambia con la animación
+      const top = sec.getBoundingClientRect().top + grid.offsetTop;
+      const p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.5)));
+      sec.style.setProperty("--p", p.toFixed(3));
+    };
+    const request = () => { if (!pending) { pending = true; requestAnimationFrame(update); } };
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
+    update();
+  }
+
   function initReveal() {
     const items = $$(".reveal");
     if (!("IntersectionObserver" in window)) { items.forEach(i => i.classList.add("in")); return; }
@@ -462,7 +538,10 @@
     renderHero(CONFIG);
     renderTicker(CONFIG);
     renderPatologiasGaleria(CONFIG);
+    renderDiagnostico(CONFIG);
     renderSobre(CONFIG);
+    renderPrograma(CONFIG);
+    renderPack(CONFIG);
     renderPonentes(CONFIG);
     renderEvento(CONFIG);
     renderCondiciones(CONFIG);
@@ -472,6 +551,7 @@
 
     initScroll();
     initReveal();
+    initScrollFicha();
     initCountdown(CONFIG);
   }
 
