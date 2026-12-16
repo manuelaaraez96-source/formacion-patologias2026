@@ -293,13 +293,16 @@
     setText("pack-eyebrow", p.etiqueta);
     setText("pack-title", p.titulo);
     setText("pack-subtitle", p.subtitulo);
-    setText("pack-cta", p.boton);
+    setText("pack-note", p.nota);
     const grid = $("#pack-grid");
-    p.motivos.forEach(m => {
-      grid.appendChild(el("div", "card reveal",
-        `<div class="card__icon">${iconHTML(m.icono)}</div>
-         <h3 class="card__title">${m.titulo}</h3>
-         <p class="card__text">${m.texto}</p>`));
+    p.opciones.forEach((o, i) => {
+      const card = el("a", "option reveal" + (o.destacada ? " option--destacada" : ""),
+        `<span class="option__num">${String(i + 1).padStart(2, "0")}</span>
+         <h3 class="option__title">${o.titulo}</h3>
+         <p class="option__text">${o.texto}</p>
+         <span class="option__tag">${o.duracion}</span>`);
+      card.href = "#formulario";
+      grid.appendChild(card);
     });
   }
 

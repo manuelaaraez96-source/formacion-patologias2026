@@ -812,3 +812,16 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 /* 27. Día del bloque de anomalías */
 .section__fecha { display: inline-flex; margin-top: 1.2rem; }
 .section__fecha .hero__meta-value { white-space: normal; line-height: 1.35; }
+
+/* 28. Elección de modalidad: 1 o 2 días */
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.option { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; padding: clamp(1.5rem, 3vw, 2.2rem); background: #fff; border: 2px solid rgba(3, 28, 56, .1); border-radius: 20px; color: var(--ink); text-decoration: none; transition: border-color .2s, box-shadow .2s; }
+.option:hover, .option:focus-visible { border-color: var(--lavender-deep); box-shadow: 0 14px 34px rgba(3, 28, 56, .12); }
+.option--destacada { border-color: var(--lavender-deeper); }
+.option__num { font-size: 2rem; font-weight: 700; line-height: 1; }
+.option__title { font-size: 1.25rem; margin: .4rem 0 0; }
+.option__text { margin: 0; color: #55585e; }
+.option__tag { margin-top: auto; padding: .3rem .9rem; border-radius: 999px; background: #eef0f3; font-size: .9rem; font-weight: 600; }
+.option--destacada .option__tag { background: var(--lavender-soft); color: var(--lavender-deeper); }
+.options__note { margin: 1.2rem 0 0; font-size: .92rem; color: #55585e; }
+@media (max-width: 700px) { .options { grid-template-columns: 1fr; } }

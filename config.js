@@ -169,15 +169,15 @@ const CONFIG = {
      5b. PACK DE LOS 2 DÍAS
      --------------------------------------------------------------------- */
   pack: {
-    etiqueta: "Pack 2 días",
-    titulo: "Los dos días se completan entre sí",
-    subtitulo: "El primero te enseña qué estás viendo. El segundo, cómo comprobarlo y qué hacer.",
-    motivos: [
-      { icono: "search",      titulo: "Reconoces",  texto: "El domingo identificas las principales anomalías del cuero cabelludo y cómo se manifiestan." },
-      { icono: "stethoscope", titulo: "Exploras",   texto: "El lunes practicas el método: consulta tricológica, protocolo de examen, tricoscopia y tricograma." },
-      { icono: "growth",      titulo: "Actúas",     texto: "Terminas sabiendo planificar la fitoterapia capilar para lo que has detectado en tu centro." },
+    etiqueta: "Formación flexible",
+    titulo: "Elige tu experiencia formativa",
+    subtitulo: "Descubre las posibilidades de esta formación y selecciona la modalidad que mejor se adapte a tus objetivos profesionales.",
+    // destacada: true resalta la tarjeta
+    opciones: [
+      { titulo: "Una jornada",        texto: "Elige el contenido del día 1 o del día 2.", duracion: "1 día" },
+      { titulo: "Formación completa", texto: "Accede a las dos jornadas y disfruta de la experiencia formativa completa.", duracion: "2 días", destacada: true },
     ],
-    boton: "Quiero los 2 días",
+    nota: "Selecciona la modalidad que mejor se adapte a tus necesidades.",
   },
 
   /* ---------------------------------------------------------------------
