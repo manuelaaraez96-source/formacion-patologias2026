@@ -192,6 +192,12 @@ const CONFIG = {
     lista: [
       {
         foto: "",   // "" = ficha sin foto redonda. Antes: "assets/ponente-trino.jpg"
+        // Lista de nombres que aparece debajo, dentro de la misma ficha
+        equipo: {
+          titulo: "Técnicos capilares Jaldún",
+          nombres: ["David Martínez", "Silvia Higón", "Ana Riestra", "Alejandro Pardo", "Gema Suárez",
+                    "Emerson Hernández", "Amparo Cuquejo", "Ana Gómez", "Belén Rozas"],
+        },
         etiqueta: "Director de la formación",
         nombre: "Trino Miravete",
         cargo: "Director Técnico de Jaldún",

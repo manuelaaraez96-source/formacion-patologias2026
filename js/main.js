@@ -350,6 +350,8 @@
            <h3 class="speaker__name">${po.nombre}</h3>
            ${po.bio ? `<p class="speaker__bio">${po.bio}</p>` : ""}
            ${po.temas && po.temas.length ? `<ul class="speaker__topics">${po.temas.map(t => `<li>${t}</li>`).join("")}</ul>` : ""}
+           ${po.equipo ? `<div class="speaker__team"><h4 class="speaker__team-title">${po.equipo.titulo}</h4>
+             <ul class="speaker__team-list">${po.equipo.nombres.map(n => `<li>${n}</li>`).join("")}</ul></div>` : ""}
            ${redes ? `<div class="speaker__social">${redes}</div>` : ""}
          </div>`);
       if (!po.foto && !po.video) card.classList.add("speaker--sin-foto");
