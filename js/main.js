@@ -112,9 +112,12 @@
 
     // Datos clave como píldoras con icono (borde redondeado, sin separadores)
     const meta = $("#hero-meta");
+    const porDia = h.dias && h.dias.length;
     const metaItems = [
-      { icono: "calendar", v: h.fecha },
-      { icono: "clock",    v: h.hora },
+      ...(porDia ? h.dias.map(v => ({ icono: "calendar", v })) : [
+        { icono: "calendar", v: h.fecha },
+        { icono: "clock",    v: h.hora },
+      ]),
       { icono: "users",    v: h.modalidad },
       { icono: "pin",      v: h.ciudad },
     ].filter(p => p.v);
