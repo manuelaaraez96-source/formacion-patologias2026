@@ -180,6 +180,8 @@
     setText("patologias-title", p.titulo);
     const subtitle = document.getElementById("patologias-subtitle");
     if (subtitle) { if (p.subtitulo) subtitle.textContent = p.subtitulo; else subtitle.style.display = "none"; }
+    if (subtitle && p.fecha) subtitle.after(el("div", "hero__meta-item section__fecha",
+      `<span class="hero__meta-icon">${iconHTML("calendar")}</span><span class="hero__meta-value">${p.fecha}</span>`));
     const grid = $("#patologias-grid");
     p.lista.forEach(item => {
       grid.appendChild(el("div", "patho-card reveal",

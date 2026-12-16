@@ -72,8 +72,10 @@ const CONFIG = {
      --------------------------------------------------------------------- */
   patologiasGaleria: {
     etiqueta: "",
-    titulo: "Principales anomalías capilares",
-    subtitulo: "Estas son algunas de las anomalías que aprenderás a reconocer en la formación.",
+    titulo: "Identifica las particularidades y alteraciones del cuero cabelludo y el cabello.",
+    subtitulo: "",
+    // Día y horario de este bloque, debajo de la frase ("" para ocultarlo)
+    fecha: "18 de abril de 2027, de 10h a 18h",
     lista: [
       { imagen: "assets/anomalia-descamativos.jpg", titulo: "Procesos descamativos." },
       { imagen: "assets/anomalia-seborreicos.jpg",  titulo: "Procesos seborreicos." },

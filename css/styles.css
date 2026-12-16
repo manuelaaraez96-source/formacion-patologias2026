@@ -808,3 +808,7 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   .hero__title { font-size: 1.75rem; }
   .hero__meta-frase { font-size: .98rem; }
 }
+
+/* 27. Día del bloque de anomalías */
+.section__fecha { display: inline-flex; margin-top: 1.2rem; }
+.section__fecha .hero__meta-value { white-space: normal; line-height: 1.35; }
