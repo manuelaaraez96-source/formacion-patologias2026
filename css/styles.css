@@ -860,3 +860,9 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   background: linear-gradient(rgb(3 28 56 / 0) 0, rgb(3 28 56 / .35) 40%, rgb(3 28 56 / .8) 72%, rgb(3 28 56) 100%);
 }
 #ponentes.has-foto > .container { position: relative; z-index: 1; }
+/* La ficha de Trino, arriba, a la altura del título */
+@media (min-width: 901px) {
+  #ponentes.has-foto > .container { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 2rem; }
+  #ponentes.has-foto .section__head { flex: 0 1 440px; margin-bottom: 0; }
+  #ponentes.has-foto #ponentes-grid { flex: 0 0 360px; grid-template-columns: 360px; margin-top: 0; margin-right: calc(-1 * clamp(0px, (100vw - 1180px) / 2, 40px)); }
+}
