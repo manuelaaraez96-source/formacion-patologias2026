@@ -91,6 +91,8 @@ const CONFIG = {
   diagnostico: {
     etiqueta: "Especialización en exploración capilar",
     titulo: "Diagnóstico Capilar",
+    // Día y horario de este bloque, debajo del título ("" para ocultarlo)
+    fecha: "19 de abril de 2027, de 9h a 17h",
     lista: [
       { imagen: "assets/diag-protocolo.jpg",   titulo: "Protocolo de actuación en el examen capilar.", alt: "Puntos de muestreo del cabello y detalle de las raíces", ajuste: "contain" },
       { imagen: "assets/hero-tricoscopia.jpg", titulo: "Consulta tricológica.", alt: "Especialista explorando el cuero cabelludo de una clienta" },

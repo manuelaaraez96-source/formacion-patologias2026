@@ -259,6 +259,8 @@
     if (!d) return;
     setText("diagnostico-eyebrow", d.etiqueta);
     setText("diagnostico-title", d.titulo);
+    if (d.fecha) $("#diagnostico-title").after(el("div", "hero__meta-item section__fecha",
+      `<span class="hero__meta-icon">${iconHTML("calendar")}</span><span class="hero__meta-value">${d.fecha}</span>`));
     const grid = $("#diagnostico-grid");
     d.lista.forEach((item, i) => {
       grid.appendChild(el("figure", "diag-card reveal" + (item.ajuste === "contain" ? " diag-card--contain" : ""),
