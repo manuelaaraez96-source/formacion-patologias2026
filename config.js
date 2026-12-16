@@ -54,7 +54,7 @@ const CONFIG = {
     cuentaAtras: "2027-04-18T10:00:00",
     // Datos clave que se muestran como “píldoras” bajo el subtítulo
     // Frase que aparece encima de los días y horarios ("" para ocultarla)
-    fraseModalidad: "Elige tu modalidad formativa: 1 o 2 días",
+    fraseModalidad: "Elige tu modalidad formativa de 1 o 2 días",
     // Un recuadro por día en la portada (si se vacía, se muestran "fecha" y "hora")
     dias: [
       "Domingo 18 de abril · 10–18h",
