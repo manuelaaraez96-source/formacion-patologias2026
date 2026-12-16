@@ -679,8 +679,8 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
 }
 
 /* ---------------------- 21. VELOS Y ONDAS AZULES ---------------------- */
-#diagnostico, #sobre, #pack, #ponentes, #formulario { position: relative; overflow: hidden; }
-#diagnostico > .container, #sobre > .container, #pack > .container, #formulario > .container { position: relative; z-index: 1; }
+#diagnostico, #programa, #pack, #ponentes, #formulario { position: relative; overflow: hidden; }
+#diagnostico > .container, #programa > .container, #pack > .container, #formulario > .container { position: relative; z-index: 1; }
 .deco { position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
 .deco--velo { height: clamp(220px, 36vw, 520px); background-image: url(../assets/velo-medio.webp); }
 .deco--arriba { top: 0; }
