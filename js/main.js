@@ -245,6 +245,7 @@
 
   function renderSobre(c) {
     const s = c.sobreCurso;
+    if (!s || !$("#sobre-bloques")) return;   // sección retirada de index.html
     setText("sobre-title", s.titulo);
     setText("sobre-desc", s.descripcion);
     const grid = $("#sobre-bloques");
