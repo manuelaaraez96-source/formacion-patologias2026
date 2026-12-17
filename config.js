@@ -181,6 +181,18 @@ const CONFIG = {
   },
 
   /* ---------------------------------------------------------------------
+     5b. VÍDEO DE JALDÚN (en bucle, antes del programa). src "" para ocultarlo
+     --------------------------------------------------------------------- */
+  videoMarca: {
+    etiqueta: "Jaldún en acción",
+    titulo: "Así es Jaldún",
+    subtitulo: "Tratamientos en cabina y formación junto a profesionales.",
+    src: "assets/video-jaldun.mp4?v=43",
+    poster: "assets/video-jaldun.jpg?v=43",
+    descripcion: "Vídeo de Jaldún: tratamientos en cabina y jornadas de formación",
+  },
+
+  /* ---------------------------------------------------------------------
      6. PONENTES
      --------------------------------------------------------------------- */
   ponentes: {

@@ -258,6 +258,51 @@
     initCarousel({ gridId: "sobre-bloques", prevId: "sobre-prev", nextId: "sobre-next", dotsId: "sobre-dots" });
   }
 
+  // Vídeo en bucle: solo se descarga y reproduce cuando está a la vista
+  function renderVideoMarca(c) {
+    const d = c.videoMarca, sec = $("#jaldun");
+    if (!sec) return;
+    if (!d || !d.src) { sec.hidden = true; return; }
+    setText("video-eyebrow", d.etiqueta);
+    setText("video-title", d.titulo);
+    setText("video-subtitle", d.subtitulo);
+    const v = $("#brand-video"), btn = $("#brand-video-toggle");
+    v.poster = d.poster; v.src = d.src; v.muted = true;
+    v.setAttribute("aria-label", d.descripcion || d.titulo);
+    const icono = () => {
+      btn.classList.toggle("is-playing", !v.paused);
+      btn.setAttribute("aria-label", v.paused ? "Reproducir vídeo" : "Pausar vídeo");
+    };
+    v.addEventListener("play", icono);
+    v.addEventListener("pause", icono);
+    // Si la persona lo pausa (o pide menos movimiento), no se reinicia solo
+    let parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    btn.addEventListener("click", () => {
+      parado = !v.paused;
+      if (parado) v.pause(); else v.play().catch(() => {});
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => {
+        if (!e.isIntersecting) v.pause();
+        else if (!parado) v.play().catch(() => {});
+      }, { threshold: 0.3 }).observe(v);
+    }
+    // El vídeo se desplaza un poco al hacer scroll (--s va de -1 a 1)
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let pendiente = false;
+      const mover = () => {
+        pendiente = false;
+        const r = sec.getBoundingClientRect();
+        const s = (r.top + r.height / 2 - innerHeight / 2) / ((innerHeight + r.height) / 2);
+        sec.style.setProperty("--s", Math.max(-1, Math.min(1, s)).toFixed(3));
+      };
+      const pedir = () => { if (!pendiente) { pendiente = true; requestAnimationFrame(mover); } };
+      addEventListener("scroll", pedir, { passive: true });
+      addEventListener("resize", pedir);
+      mover();
+    }
+  }
+
   function renderDiagnostico(c) {
     const d = c.diagnostico;
     if (!d) return;
@@ -553,6 +598,7 @@
     renderHero(CONFIG);
     renderTicker(CONFIG);
     renderPatologiasGaleria(CONFIG);
+    renderVideoMarca(CONFIG);
     renderDiagnostico(CONFIG);
     renderSobre(CONFIG);
     renderPrograma(CONFIG);

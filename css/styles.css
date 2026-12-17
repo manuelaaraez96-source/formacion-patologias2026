@@ -866,3 +866,29 @@ h1, h2, h3, .serif { font-family: var(--font-serif); font-weight: 700; letter-sp
   #ponentes.has-foto .section__head { flex: 0 1 440px; margin-bottom: 0; }
   #ponentes.has-foto #ponentes-grid { flex: 0 0 360px; grid-template-columns: 360px; margin-top: 0; margin-right: calc(-1 * clamp(0px, (100vw - 1180px) / 2, 40px)); }
 }
+
+/* 30. Vídeo de Jaldún de fondo, con sombras y movimiento al hacer scroll */
+.section--video { --s: 0; position: relative; isolation: isolate; overflow: hidden; background: #031c38; color: #fff; min-height: clamp(520px, 56vw, 860px); padding-top: clamp(3rem, 6vw, 5rem); }
+.brand-video { position: absolute; inset: -9% 0; z-index: -2; transform: translate3d(0, calc(var(--s) * -7%), 0); will-change: transform; }
+.brand-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.brand-video__sombra { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(#031c38 0, rgb(3 28 56 / .72) 18%, rgb(3 28 56 / .18) 36%, transparent 48%),
+  linear-gradient(transparent 62%, rgb(3 28 56 / .55) 84%, #031c38 100%),
+  linear-gradient(90deg, rgb(3 16 34 / .45), transparent 28%, transparent 72%, rgb(3 16 34 / .45)); }
+.section--video .deco--onda { bottom: -3px; z-index: 0; }
+.section--video > .container { position: relative; z-index: 1; }
+.section--video .section__head { text-align: center; margin: 0 auto; transform: translate3d(0, calc(var(--s) * 26px), 0); }
+.section--video .eyebrow { color: #b9d6f2; }
+.section--video .section__title { color: #fff; text-shadow: 0 2px 18px rgb(0 0 0 / .6); }
+.section--video .section__subtitle { color: rgb(255 255 255 / .88); text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+.brand-video__toggle { position: absolute; z-index: 2; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgb(255 255 255 / .4); background: rgb(3 28 56 / .6); cursor: pointer; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.brand-video__toggle::before { content: ""; position: absolute; left: 18px; top: 14px; border-style: solid; border-width: 8px 0 8px 13px; border-color: transparent transparent transparent #fff; }
+.brand-video__toggle.is-playing::before { left: 16px; top: 15px; width: 4px; height: 14px; border-width: 0 4px; border-color: #fff; }
+.brand-video__toggle:hover { background: rgb(3 28 56 / .85); }
+.brand-video__toggle:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 700px) {
+  /* En móvil el vídeo ocupa la parte baja, para que no se recorte tanto */
+  .section--video { min-height: 0; padding-bottom: calc(80vw + 2.5rem); }
+  .brand-video { inset: auto 0 2rem 0; height: 80vw; }
+  .brand-video__sombra { background: linear-gradient(#031c38 0, #031c38 calc(100% - 82vw - 2rem), transparent calc(100% - 62vw - 2rem), transparent calc(100% - 22vw), #031c38 calc(100% - 2rem)); }
+}
